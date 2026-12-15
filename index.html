@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Enter for a Chance to Win GTA 6!</title>
+    <title>مرحبًا بك في Fitness AI - احصل على خطتك الذكية</title>
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         body {
-            background: linear-gradient(180deg, #0d1b3e 0%, #1a2f6b 100%);
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -24,9 +24,9 @@
         .card {
             background: #ffffff;
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
             border-radius: 16px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.5);
             overflow: hidden;
             text-align: center;
             animation: popIn 0.45s ease-out;
@@ -36,104 +36,122 @@
             100% { transform: scale(1); opacity: 1; }
         }
         .top-banner {
-            background: #0a1433;
-            color: #ffcc00;
-            padding: 10px;
+            background: #000000;
+            color: #ff3b30;
+            padding: 11px;
             font-weight: 800;
-            font-size: 13px;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.4px;
         }
         .content {
-            padding: 22px 18px;
+            padding: 22px 20px;
         }
         h1 {
-            font-size: 25px;
+            font-size: 24px;
             font-weight: 900;
-            line-height: 1.15;
+            line-height: 1.25;
             margin-bottom: 8px;
-            color: #0a1433;
+            color: #000;
         }
         h1 span {
             color: #e53935;
         }
         .subtitle {
             font-size: 15px;
-            color: #444;
+            color: #555;
             margin-bottom: 18px;
         }
         .preview-box {
-            background: linear-gradient(135deg, #f0f5ff 0%, #d9e6ff 100%);
-            border: 2px solid #1a2f6b;
-            border-radius: 12px;
-            padding: 15px;
+            background: #181818;
+            border: 2px solid #e53935;
+            border-radius: 14px;
+            padding: 16px;
             margin-bottom: 18px;
+            color: #fff;
             position: relative;
         }
         .preview-logo {
-            font-size: 11px;
-            font-weight: 700;
-            color: #0a1433;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-        }
-        .preview-box h2 {
-            font-size: 17px;
-            color: #0a1433;
+            font-size: 16px;
             font-weight: 800;
+            color: #ff3b30;
             margin-bottom: 8px;
         }
-        .gta-badge {
-            display: inline-block;
-            background: #0a1433;
-            color: #fff;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 6px 12px;
-            border-radius: 6px;
-            margin-bottom: 8px;
-        }
-        .prize-bar {
-            background: #1a2f6b;
-            color: #ffffff;
+        .preview-box p {
             font-size: 13px;
-            font-weight: 700;
-            padding: 6px;
-            border-radius: 6px;
-            margin-top: 8px;
+            color: #e0e0e0;
+            line-height: 1.5;
+            margin-bottom: 12px;
         }
-        .gift-card-img {
+        .preview-thumb {
             width: 100%;
-            max-width: 280px;
-            height: auto;
+            max-width: 260px;
             border-radius: 10px;
             margin: 0 auto 12px;
             display: block;
-            box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+        }
+        .mini-form-mock {
+            background: #ffffff;
+            color: #000;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: right;
+            margin-top: 10px;
+        }
+        .mini-form-mock label {
+            display: block;
+            background: #007aff;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 4px 4px 0 0;
+            width: fit-content;
+        }
+        .mini-form-mock input {
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 0 4px 4px 0;
+            padding: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            background: #f9f9f9;
+            pointer-events: none;
+        }
+        .mini-form-mock button {
+            width: 100%;
+            background: #c00000;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 800;
+            margin-top: 8px;
+            pointer-events: none;
         }
         .steps {
-            background: #f4f7ff;
-            border: 1px solid #c9d8ff;
-            border-radius: 10px;
+            background: #fff5f5;
+            border: 1px solid #ffd0d0;
+            border-radius: 12px;
             padding: 14px;
             margin-bottom: 18px;
-            text-align: left;
+            text-align: right;
         }
         .step {
             display: flex;
             align-items: center;
             margin-bottom: 10px;
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 600;
             color: #222;
         }
         .step:last-child {
             margin-bottom: 0;
         }
         .step-num {
-            background: #1a2f6b;
-            color: #ffcc00;
+            background: #e53935;
+            color: #fff;
             width: 24px;
             height: 24px;
             border-radius: 50%;
@@ -142,29 +160,28 @@
             justify-content: center;
             font-weight: 800;
             font-size: 12px;
-            margin-right: 10px;
+            margin-left: 10px;
             flex-shrink: 0;
         }
         .cta-btn {
             display: block;
             width: 100%;
-            background: linear-gradient(180deg, #2ecc71 0%, #27ae60 100%);
+            background: linear-gradient(180deg, #ff3b30 0%, #c00000 100%);
             color: #ffffff;
             text-decoration: none;
             font-size: 19px;
             font-weight: 900;
             padding: 17px;
-            border-radius: 10px;
-            box-shadow: 0 5px 0 #1e8449, 0 10px 18px rgba(39,174,96,0.35);
+            border-radius: 12px;
+            box-shadow: 0 5px 0 #8a0000, 0 10px 20px rgba(229,57,53,0.4);
             transition: all 0.15s ease;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
             border: none;
             cursor: pointer;
         }
         .cta-btn:active {
             transform: translateY(4px);
-            box-shadow: 0 1px 0 #1e8449, 0 4px 8px rgba(39,174,96,0.35);
+            box-shadow: 0 1px 0 #8a0000, 0 4px 8px rgba(229,57,53,0.4);
         }
         .pulse {
             animation: pulseAnim 1.8s infinite;
@@ -173,6 +190,12 @@
             0% { transform: scale(1); }
             50% { transform: scale(1.03); }
             100% { transform: scale(1); }
+        }
+        .live-counter {
+            font-size: 12px;
+            color: #c00000;
+            font-weight: 800;
+            margin-bottom: 10px;
         }
         .trust-badges {
             display: flex;
@@ -184,20 +207,6 @@
             align-items: center;
             flex-wrap: wrap;
         }
-        .live-counter {
-            font-size: 12px;
-            color: #e53935;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-        .footer {
-            background: #f4f4f4;
-            padding: 14px;
-            font-size: 10px;
-            color: #777;
-            line-height: 1.45;
-            border-top: 1px solid #e2e2e2;
-        }
         .warning-box {
             display: none;
             background: #fff3cd;
@@ -207,77 +216,90 @@
             margin-bottom: 14px;
             font-size: 14px;
             border: 1px solid #ffeeba;
+            text-align: right;
+        }
+        .footer {
+            background: #f4f4f4;
+            padding: 14px;
+            font-size: 10px;
+            color: #777;
+            line-height: 1.45;
+            border-top: 1px solid #e2e2e2;
+            text-align: right;
         }
     </style>
 </head>
 <body>
 
     <div class="card">
-        <div class="top-banner">🇺🇸 Exclusive US Android Giveaway</div>
+        <div class="top-banner">🇸🇦 عرض حصري للمملكة العربية السعودية</div>
         
         <div class="content">
-            <!-- Warning for non-Android users -->
-            <div id="deviceWarning" class="warning-box">
-                ⚠️ <strong>Notice:</strong> This giveaway is exclusively available for <strong>Android devices in the United States</strong>. Please open this page on your Android phone to enter.
+            <!-- Warning for non-Saudi users (optional geo filter) -->
+            <div id="geoWarning" class="warning-box">
+                ⚠️ <strong>تنبيه:</strong> هذا العرض متاح فقط للزوار داخل <strong>المملكة العربية السعودية</strong>.
             </div>
 
-            <h1>Enter for a Chance to Win <span>GTA 6!</span></h1>
-            <p class="subtitle">See your chance at winning GTA 6 by registering and verifying!</p>
+            <h1>مرحبًا بك في <span>Fitness AI</span></h1>
+            <p class="subtitle">أسهل طريقة للحفاظ على لياقتك هنا!</p>
 
             <!-- Preview Box mimicking the offer screenshot -->
             <div class="preview-box">
-                <div class="preview-logo">🇺🇸 AMERICANQUOTESCLUB</div>
-                <h2>Enter for a Chance to Win GTA 6 🎮</h2>
-                
-                <!-- Replace the src below with your uploaded screenshot (e.g. "gta6-card.jpg") if you want the exact preview graphic -->
-                <div class="gta-badge">🎮 GTA 6 Giveaway!</div>
-                
-                <div class="prize-bar">Prize Value Claimed by Members Today: $94,165</div>
-                <p style="font-size:12px; color:#333; margin-top:8px; font-weight:600;">Enter below for your chance to win</p>
+                <div class="preview-logo">⚡ Fitness AI</div>
+                <!-- 
+                  If you want to use the exact screenshot image, save it as "fitness-ai.jpg" 
+                  and replace the <p> and <div class="preview-thumb"> below with:
+                  <img src="fitness-ai.jpg" alt="Fitness AI" class="preview-thumb">
+                -->
+                <p>Welcome to Fitness AI, your go-to AI-powered workout solution. Get instant access to a huge library of on-demand workouts, personalized workout and nutrition plans.</p>
+                <div class="mini-form-mock">
+                    <label>✉️ Enter your phone number</label>
+                    <input type="text" value="05" readonly>
+                    <button type="button">Subscribe</button>
+                </div>
             </div>
 
-            <div class="live-counter">🔥 High Demand: Spots are filling fast in your area!</div>
+            <div class="live-counter">🔥 إقبال مرتفع: الأماكن محدودة في منطقتك!</div>
 
             <div class="steps">
                 <div class="step">
                     <span class="step-num">1</span>
-                    <span>Tap the green button below</span>
+                    <span>اضغط على الزر الأحمر بالأسفل</span>
                 </div>
                 <div class="step">
                     <span class="step-num">2</span>
-                    <span>Enter your ZIP code &amp; complete verification</span>
+                    <span>أدخل رقم الجوال أو البريد الإلكتروني للتسجيل</span>
                 </div>
                 <div class="step">
                     <span class="step-num">3</span>
-                    <span>Get your entry confirmation via Email/Zip Submit</span>
+                    <span>أكمل التحقق واحصل على خطتك الذكية</span>
                 </div>
             </div>
 
-            <!-- YOUR OFFER LINK (Add &tracking_id=45 if needed) -->
-            <a href="https://singingfiles.com/show.php?l=0&u=2331790&id=75972&tracking_id=45" class="cta-btn pulse" target="_blank" rel="noopener">
-                Enter Now ➔
+            <!-- YOUR OFFER LINK -->
+            <a href="https://singingfiles.com/show.php?l=0&u=2331790&id=75816&tracking_id=45" class="cta-btn pulse" target="_blank" rel="noopener">
+                اشترك الآن ➔
             </a>
 
             <div class="trust-badges">
-                <span>🔒 SSL Secure</span>
-                <span>⚡ Free Entry</span>
-                <span>🤖 Android Only</span>
-                <span>🇺🇸 US Only</span>
+                <span>🔒 اتصال آمن SSL</span>
+                <span>⚡ وصول فوري</span>
+                <span>🇸🇦 السعودية فقط</span>
             </div>
         </div>
 
         <div class="footer">
-            <p>Disclaimer: This is an independent promotional giveaway and is not affiliated with, endorsed by, or sponsored by Rockstar Games, Take-Two Interactive, or any console manufacturer. No purchase necessary. Void where prohibited. Participation requires completing a qualifying offer/verification. Terms and conditions apply. GTA 6 is a trademark of Take-Two Interactive Software, Inc.</p>
-            <p style="margin-top: 5px;">© 2024 All Rights Reserved.</p>
+            <p>إخلاء مسؤولية: هذا العرض الترويجي مستقل وغير تابع لـ Fitness AI أو أي جهة رسمية. يتطلب إكمال خطوات التحقق والتسجيل عبر البريد الإلكتروني أو الرمز البريدي. تُطبق الشروط والأحكام.</p>
+            <p style="margin-top: 5px;">© 2024 جميع الحقوق محفوظة.</p>
         </div>
     </div>
 
     <script>
-        // Detects Android to filter out invalid traffic (recommended for this specific offer)
-        const isAndroid = /Android/i.test(navigator.userAgent);
-        
-        if (!isAndroid) {
-            document.getElementById('deviceWarning').style.display = 'block';
+        // Optional: Check if user's browser language indicates Arabic/Saudi region
+        // Note: True geo-blocking should be done server-side, this is a soft visual notice only.
+        const lang = navigator.language || navigator.userLanguage;
+        if (!lang.includes('ar')) {
+            document.getElementById('geoWarning').style.display = 'block';
         }
     </script>
 
