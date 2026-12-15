@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Claim Your $1000 CashApp Gift Card!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #00d632 0%, #009b24 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            color: #1a1a1a;
+        }
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            overflow: hidden;
+            text-align: center;
+            animation: popIn 0.5s ease-out;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .top-banner {
+            background: #000000;
+            color: #00d632;
+            padding: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .content {
+            padding: 25px 20px;
+        }
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            color: #000;
+        }
+        h1 span {
+            color: #00d632;
+        }
+        .subtitle {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .gift-card-img {
+            width: 220px;
+            height: auto;
+            margin: 0 auto 20px;
+            display: block;
+            filter: drop-shadow(0 8px 12px rgba(0,214,50,0.3));
+        }
+        .steps {
+            background: #f4fff6;
+            border: 1px solid #c3f0cb;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .step:last-child {
+            margin-bottom: 0;
+        }
+        .step-num {
+            background: #00d632;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        .cta-btn {
+            display: block;
+            width: 100%;
+            background: #00d632;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 800;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 6px 0 #008f22, 0 10px 20px rgba(0,214,50,0.35);
+            transition: all 0.15s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+        }
+        .cta-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #008f22, 0 5px 10px rgba(0,214,50,0.35);
+        }
+        .pulse {
+            animation: pulseAnim 1.8s infinite;
+        }
+        @keyframes pulseAnim {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 18px;
+            font-size: 12px;
+            color: #666;
+            align-items: center;
+        }
+        .trust-badges span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .footer {
+            background: #f9f9f9;
+            padding: 15px;
+            font-size: 10px;
+            color: #888;
+            line-height: 1.4;
+            border-top: 1px solid #eee;
+        }
+        .warning-box {
+            display: none;
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            border: 1px solid #ffeeba;
+        }
+        .live-counter {
+            font-size: 12px;
+            color: #e53935;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="top-banner">🇺🇸 Exclusive US Apple iOS Reward</div>
+        
+        <div class="content">
+            <!-- Warning for non-iOS users -->
+            <div id="deviceWarning" class="warning-box">
+                ⚠️ <strong>Notice:</strong> This reward is exclusively available for <strong>Apple iOS devices in the United States</strong>. Please open this page on your iPhone to claim.
+            </div>
+
+            <h1>Get a <span>$1000</span> CashApp Gift Card!</h1>
+            <p class="subtitle">Enter your information now for a chance to win.</p>
+
+            <!-- CashApp / Gift Card Graphic -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Cash_App_logo.svg/512px-Cash_App_logo.svg.png" alt="Cash App Gift Card" class="gift-card-img" style="width: 140px;">
+
+            <div class="live-counter">🔥 High Demand: Only a few spots left in your area!</div>
+
+            <div class="steps">
+                <div class="step">
+                    <span class="step-num">1</span>
+                    <span>Click the green button below</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">2</span>
+                    <span>Complete the quick 30-second survey</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">3</span>
+                    <span>Receive your reward via Email/Zip Submit</span>
+                </div>
+            </div>
+
+            <!-- YOUR OFFER LINK -->
+            <a href="https://singingfiles.com/show.php?l=0&u=2331790&id=75526&tracking_id=45" class="cta-btn pulse" target="_blank" rel="noopener">
+                Claim Now ➔
+            </a>
+
+            <div class="trust-badges">
+                <span>🔒 SSL Secure</span>
+                <span>⚡ Instant Payout</span>
+                <span>🇺🇸 US Only</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Disclaimer: This is an independent promotional offer and is not affiliated with, endorsed by, or sponsored by Cash App or Square, Inc. Participation requires completing a qualifying survey. Terms and conditions apply. Apple and iOS are trademarks of Apple Inc.</p>
+            <p style="margin-top: 5px;">© 2023 All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        // Simple device check to ensure iOS traffic (Optional but recommended for this specific offer)
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        const isUS = navigator.language === 'en-US';
+        
+        if (!isIOS) {
+            document.getElementById('deviceWarning').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
