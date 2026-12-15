@@ -1,307 +1,467 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>مرحبًا بك في Fitness AI - احصل على خطتك الذكية</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 15px;
-            color: #1a1a1a;
-        }
-        .card {
-            background: #ffffff;
-            width: 100%;
-            max-width: 440px;
-            border-radius: 16px;
-            box-shadow: 0 20px 45px rgba(0,0,0,0.5);
-            overflow: hidden;
-            text-align: center;
-            animation: popIn 0.45s ease-out;
-        }
-        @keyframes popIn {
-            0% { transform: scale(0.92); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        .top-banner {
-            background: #000000;
-            color: #ff3b30;
-            padding: 11px;
-            font-weight: 800;
-            font-size: 14px;
-            letter-spacing: 0.4px;
-        }
-        .content {
-            padding: 22px 20px;
-        }
-        h1 {
-            font-size: 24px;
-            font-weight: 900;
-            line-height: 1.25;
-            margin-bottom: 8px;
-            color: #000;
-        }
-        h1 span {
-            color: #e53935;
-        }
-        .subtitle {
-            font-size: 15px;
-            color: #555;
-            margin-bottom: 18px;
-        }
-        .preview-box {
-            background: #181818;
-            border: 2px solid #e53935;
-            border-radius: 14px;
-            padding: 16px;
-            margin-bottom: 18px;
-            color: #fff;
-            position: relative;
-        }
-        .preview-logo {
-            font-size: 16px;
-            font-weight: 800;
-            color: #ff3b30;
-            margin-bottom: 8px;
-        }
-        .preview-box p {
-            font-size: 13px;
-            color: #e0e0e0;
-            line-height: 1.5;
-            margin-bottom: 12px;
-        }
-        .preview-thumb {
-            width: 100%;
-            max-width: 260px;
-            border-radius: 10px;
-            margin: 0 auto 12px;
-            display: block;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.5);
-        }
-        .mini-form-mock {
-            background: #ffffff;
-            color: #000;
-            border-radius: 8px;
-            padding: 10px;
-            text-align: right;
-            margin-top: 10px;
-        }
-        .mini-form-mock label {
-            display: block;
-            background: #007aff;
-            color: #fff;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 8px;
-            border-radius: 4px 4px 0 0;
-            width: fit-content;
-        }
-        .mini-form-mock input {
-            width: 100%;
-            border: 1px solid #ccc;
-            border-radius: 0 4px 4px 0;
-            padding: 8px;
-            font-size: 14px;
-            font-weight: 700;
-            background: #f9f9f9;
-            pointer-events: none;
-        }
-        .mini-form-mock button {
-            width: 100%;
-            background: #c00000;
-            color: #fff;
-            border: none;
-            border-radius: 6px;
-            padding: 10px;
-            font-size: 14px;
-            font-weight: 800;
-            margin-top: 8px;
-            pointer-events: none;
-        }
-        .steps {
-            background: #fff5f5;
-            border: 1px solid #ffd0d0;
-            border-radius: 12px;
-            padding: 14px;
-            margin-bottom: 18px;
-            text-align: right;
-        }
-        .step {
-            display: flex;
-            align-items: center;
-            margin-bottom: 10px;
-            font-size: 14px;
-            font-weight: 600;
-            color: #222;
-        }
-        .step:last-child {
-            margin-bottom: 0;
-        }
-        .step-num {
-            background: #e53935;
-            color: #fff;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 12px;
-            margin-left: 10px;
-            flex-shrink: 0;
-        }
-        .cta-btn {
-            display: block;
-            width: 100%;
-            background: linear-gradient(180deg, #ff3b30 0%, #c00000 100%);
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 19px;
-            font-weight: 900;
-            padding: 17px;
-            border-radius: 12px;
-            box-shadow: 0 5px 0 #8a0000, 0 10px 20px rgba(229,57,53,0.4);
-            transition: all 0.15s ease;
-            text-transform: uppercase;
-            border: none;
-            cursor: pointer;
-        }
-        .cta-btn:active {
-            transform: translateY(4px);
-            box-shadow: 0 1px 0 #8a0000, 0 4px 8px rgba(229,57,53,0.4);
-        }
-        .pulse {
-            animation: pulseAnim 1.8s infinite;
-        }
-        @keyframes pulseAnim {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-            100% { transform: scale(1); }
-        }
-        .live-counter {
-            font-size: 12px;
-            color: #c00000;
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-        .trust-badges {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            margin-top: 16px;
-            font-size: 12px;
-            color: #555;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .warning-box {
-            display: none;
-            background: #fff3cd;
-            color: #856404;
-            padding: 14px;
-            border-radius: 8px;
-            margin-bottom: 14px;
-            font-size: 14px;
-            border: 1px solid #ffeeba;
-            text-align: right;
-        }
-        .footer {
-            background: #f4f4f4;
-            padding: 14px;
-            font-size: 10px;
-            color: #777;
-            line-height: 1.45;
-            border-top: 1px solid #e2e2e2;
-            text-align: right;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$750 Christmas Shopping Gift Card - Holiday Reward</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07130d;
+      --card-bg: #0f2419;
+      --green-neon: #00e676;
+      --green-main: #16a34a;
+      --green-dark: #14532d;
+      --gold: #facc15;
+      --white: #ffffff;
+      --text-muted: #a7f3d0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #143824 0%, var(--bg-dark) 70%);
+      color: var(--white);
+      min-height: 100vh;
+      padding-bottom: 90px; /* Space for sticky mobile CTA */
+      overflow-x: hidden;
+    }
+
+    /* Top Urgency Bar */
+    .top-bar {
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
+      color: #fff;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-bar span.timer {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 14px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      background: linear-gradient(180deg, rgba(22, 163, 74, 0.15) 0%, rgba(15, 36, 25, 0.8) 100%);
+      border: 1px solid rgba(0, 230, 118, 0.3);
+      border-radius: 20px;
+      padding: 24px 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .us-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 900;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 .highlight {
+      color: var(--green-neon);
+      text-shadow: 0 0 15px rgba(0, 230, 118, 0.5);
+    }
+
+    .hero p.subtitle {
+      font-size: 15px;
+      color: #d1fae5;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    /* Offer Graphic mimicking the $750 Cash image */
+    .graphic-box {
+      background: #000;
+      border: 2px solid var(--green-main);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 0 auto 18px;
+      max-width: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 0 25px rgba(0, 230, 118, 0.35);
+      position: relative;
+    }
+
+    .cash-icon {
+      width: 68px;
+      height: 68px;
+      background: linear-gradient(135deg, #00e676, #16a34a);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.3), 0 0 15px #00e676;
+      border: 2px dashed #fff;
+    }
+
+    .cash-text {
+      text-align: left;
+    }
+
+    .cash-text .amount {
+      font-size: 38px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .cash-text .cash-pill {
+      display: inline-block;
+      background: var(--green-neon);
+      color: #000;
+      font-weight: 900;
+      font-size: 20px;
+      padding: 2px 12px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    /* CTA Button */
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      color: #fff;
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: 900;
+      text-align: center;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 2px solid #86efac;
+      box-shadow: 0 8px 0 #0a4421, 0 12px 25px rgba(0, 230, 118, 0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      animation: pulse 2s infinite;
+    }
+
+    .cta-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 4px 0 #0a4421;
+    }
+
+    .cta-subtext {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    /* Steps Section */
+    .section-title {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 800;
+      margin: 26px 0 14px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(0, 230, 118, 0.25);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      background: var(--green-neon);
+      color: #000;
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-info h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .step-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Live Proof Ticker */
+    .proof-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .green-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--green-neon);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--green-neon);
+      flex-shrink: 0;
+    }
+
+    /* FAQ */
+    .faq {
+      margin-top: 24px;
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .faq h4 {
+      font-size: 15px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .faq p {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .faq p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Disclaimer Footer */
+    .footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 11px;
+      color: #6b7280;
+      line-height: 1.5;
+      padding: 0 8px 20px;
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(7, 19, 13, 0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(0, 230, 118, 0.3);
+      padding: 10px 16px;
+      z-index: 999;
+    }
+
+    .sticky-inner {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .sticky-bar .cta-btn {
+      padding: 14px 16px;
+      font-size: 17px;
+      margin: 0;
+    }
+  </style>
 </head>
 <body>
 
-    <div class="card">
-        <div class="top-banner">🇸🇦 عرض حصري للمملكة العربية السعودية</div>
-        
-        <div class="content">
-            <!-- Warning for non-Saudi users (optional geo filter) -->
-            <div id="geoWarning" class="warning-box">
-                ⚠️ <strong>تنبيه:</strong> هذا العرض متاح فقط للزوار داخل <strong>المملكة العربية السعودية</strong>.
-            </div>
+  <!-- Top Urgency Bar -->
+  <div class="top-bar">
+    🎄 Holiday Promo Ends In: <span class="timer" id="countdown">14:59</span>
+  </div>
 
-            <h1>مرحبًا بك في <span>Fitness AI</span></h1>
-            <p class="subtitle">أسهل طريقة للحفاظ على لياقتك هنا!</p>
+  <div class="container">
+    <!-- Hero Card -->
+    <div class="hero">
+      <div class="us-badge">🇺🇸 US Residents Only • 2024 Holiday Special</div>
+      <h1>Win A <span class="highlight">$750 Christmas</span> Shopping Gift Card!</h1>
+      <p class="subtitle">
+        Complete at least <strong>1 quick deal</strong> for a chance to win a <strong>$750 Christmas Shopping Gift Card</strong>!
+      </p>
 
-            <!-- Preview Box mimicking the offer screenshot -->
-            <div class="preview-box">
-                <div class="preview-logo">⚡ Fitness AI</div>
-                <!-- 
-                  If you want to use the exact screenshot image, save it as "fitness-ai.jpg" 
-                  and replace the <p> and <div class="preview-thumb"> below with:
-                  <img src="fitness-ai.jpg" alt="Fitness AI" class="preview-thumb">
-                -->
-                <p>Welcome to Fitness AI, your go-to AI-powered workout solution. Get instant access to a huge library of on-demand workouts, personalized workout and nutrition plans.</p>
-                <div class="mini-form-mock">
-                    <label>✉️ Enter your phone number</label>
-                    <input type="text" value="05" readonly>
-                    <button type="button">Subscribe</button>
-                </div>
-            </div>
-
-            <div class="live-counter">🔥 إقبال مرتفع: الأماكن محدودة في منطقتك!</div>
-
-            <div class="steps">
-                <div class="step">
-                    <span class="step-num">1</span>
-                    <span>اضغط على الزر الأحمر بالأسفل</span>
-                </div>
-                <div class="step">
-                    <span class="step-num">2</span>
-                    <span>أدخل رقم الجوال أو البريد الإلكتروني للتسجيل</span>
-                </div>
-                <div class="step">
-                    <span class="step-num">3</span>
-                    <span>أكمل التحقق واحصل على خطتك الذكية</span>
-                </div>
-            </div>
-
-            <!-- YOUR OFFER LINK -->
-            <a href="https://singingfiles.com/show.php?l=0&u=2331790&id=75816&tracking_id=45" class="cta-btn pulse" target="_blank" rel="noopener">
-                اشترك الآن ➔
-            </a>
-
-            <div class="trust-badges">
-                <span>🔒 اتصال آمن SSL</span>
-                <span>⚡ وصول فوري</span>
-                <span>🇸🇦 السعودية فقط</span>
-            </div>
+      <!-- Graphic Matching Offer Image -->
+      <div class="graphic-box">
+        <div class="cash-icon">$</div>
+        <div class="cash-text">
+          <div class="amount">$750</div>
+          <div class="cash-pill">Cash</div>
         </div>
+      </div>
 
-        <div class="footer">
-            <p>إخلاء مسؤولية: هذا العرض الترويجي مستقل وغير تابع لـ Fitness AI أو أي جهة رسمية. يتطلب إكمال خطوات التحقق والتسجيل عبر البريد الإلكتروني أو الرمز البريدي. تُطبق الشروط والأحكام.</p>
-            <p style="margin-top: 5px;">© 2024 جميع الحقوق محفوظة.</p>
-        </div>
+      <a href="https://YOUR-TRACKING-DOMAIN.com/abrarjah7gw1-region-US" class="cta-btn" target="_blank" rel="noopener">
+        Claim Your $750 Reward Now ➔
+      </a>
+      <div class="cta-subtext">Takes less than 60 seconds • Valid Email & Zip Required</div>
     </div>
 
-    <script>
-        // Optional: Check if user's browser language indicates Arabic/Saudi region
-        // Note: True geo-blocking should be done server-side, this is a soft visual notice only.
-        const lang = navigator.language || navigator.userLanguage;
-        if (!lang.includes('ar')) {
-            document.getElementById('geoWarning').style.display = 'block';
-        }
-    </script>
+    <!-- How It Works -->
+    <h2 class="section-title">How To Qualify In 3 Easy Steps</h2>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-info">
+          <h3>Submit Valid Info</h3>
+          <p>Enter your basic Email & Zip code to register for the holiday rewards pool.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-info">
+          <h3>Complete At Least 1 Deal</h3>
+          <p>Choose one quick sponsor deal or survey from the list and complete it with valid info.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-info">
+          <h3>Get Your Entry Confirmed</h3>
+          <p>Once your deal is verified, your entry into the $750 Christmas Shopping Gift Card draw is complete!</p>
+        </div>
+      </div>
+    </div>
 
+    <!-- Extra CTA -->
+    <div style="margin-top: 20px;">
+      <a href="https://YOUR-TRACKING-DOMAIN.com/abrarjah7gw1-region-US" class="cta-btn" target="_blank" rel="noopener">
+        🎁 Continue To Offer Page ➔
+      </a>
+    </div>
+
+    <!-- Live Activity Ticker -->
+    <div class="proof-box">
+      <div class="green-dot"></div>
+      <div id="activity-text">
+        <strong>Jessica M.</strong> from Texas recently completed Step 1!
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <h4>Frequently Asked Questions</h4>
+      <p><strong>Q: Is this really $750?</strong><br>
+      A: Yes, this promotion gives eligible US users a chance to win a $750 Christmas Shopping Gift Card upon completing at least 1 valid deal.</p>
+      <p><strong>Q: How long does it take?</strong><br>
+      A: Submitting your email and zip takes seconds, and completing 1 deal usually takes 1–3 minutes.</p>
+      <p><strong>Q: Who can participate?</strong><br>
+      A: This offer is only available to residents of the United States with valid information.</p>
+    </div>
+
+    <!-- Compliance Disclaimer -->
+    <div class="footer">
+      <p>Disclaimer: This is an independent promotional landing page. Not affiliated with or endorsed by Google, Apple, Amazon, or any retail brand. No purchase necessary to enter; completing at least one deal is required to qualify for the reward drawing. Must be 18+ and a US resident. Terms and conditions apply on the final offer page.</p>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom CTA -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <a href="https://YOUR-TRACKING-DOMAIN.com/abrarjah7gw1-region-US" class="cta-btn" target="_blank" rel="noopener">
+        🎄 Get $750 Christmas Gift Card Now
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // 15-minute Countdown Timer
+    let timeLeft = 15 * 60;
+    const countdownEl = document.getElementById('countdown');
+
+    setInterval(() => {
+      if (timeLeft <= 0) {
+        timeLeft = 15 * 60; // Reset to keep urgency alive
+      }
+      timeLeft--;
+      const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const secs = String(timeLeft % 60).padStart(2, '0');
+      countdownEl.textContent = `${mins}:${secs}`;
+    }, 1000);
+
+    // Rotating Social Proof Messages
+    const activities = [
+      "<strong>Jessica M.</strong> from Texas recently completed Step 1!",
+      "<strong>Michael R.</strong> from Florida just qualified for the draw!",
+      "<strong>Ashley K.</strong> from California completed 1 deal 2 mins ago!",
+      "<strong>David S.</strong> from New York is claiming a reward slot!"
+    ];
+    let idx = 0;
+    setInterval(() => {
+      idx = (idx + 1) % activities.length;
+      document.getElementById('activity-text').innerHTML = activities[idx];
+    }, 4500);
+  </script>
 </body>
 </html>
